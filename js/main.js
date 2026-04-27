@@ -1,11 +1,13 @@
+// ===========================================
+// NexaFlow AI — Interactions & micro-animations
+// ===========================================
+
 // Mobile nav toggle
 (() => {
   const toggle = document.querySelector('.menu-toggle');
   const links = document.querySelector('.nav-links');
   if (toggle && links) {
-    toggle.addEventListener('click', () => {
-      links.classList.toggle('is-open');
-    });
+    toggle.addEventListener('click', () => links.classList.toggle('is-open'));
     links.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => links.classList.remove('is-open'));
     });
@@ -36,7 +38,7 @@
   });
 })();
 
-// Pricing toggle (monthly / yearly)
+// Pricing toggle
 (() => {
   const toggle = document.querySelector('.pricing-toggle');
   if (!toggle) return;
@@ -76,6 +78,124 @@
   els.forEach(el => io.observe(el));
 })();
 
+// Card spotlight (mouse-tracked highlight)
+(() => {
+  const cards = document.querySelectorAll('.feature-card');
+  cards.forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+  });
+})();
+
+// Counting-up stat numbers
+(() => {
+  const stats = document.querySelectorAll('[data-count]');
+  if (!stats.length || !('IntersectionObserver' in window)) return;
+  const animate = (el) => {
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix || '';
+    const duration = 1600;
+    const start = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const tick = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const value = target * ease(t);
+      el.textContent = prefix + value.toFixed(decimals) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animate(e.target);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  stats.forEach(s => io.observe(s));
+})();
+
+// Testimonial carousel
+(() => {
+  const carousel = document.querySelector('.t-carousel');
+  if (!carousel) return;
+  const track = carousel.querySelector('.t-track');
+  const slides = carousel.querySelectorAll('.t-slide');
+  const dotsWrap = carousel.querySelector('.t-dots');
+  if (!track || !slides.length || !dotsWrap) return;
+
+  let index = 0;
+  let timer;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
+    b.addEventListener('click', () => go(i, true));
+    dotsWrap.appendChild(b);
+  });
+
+  const update = () => {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dotsWrap.querySelectorAll('button').forEach((b, i) => b.classList.toggle('is-active', i === index));
+  };
+
+  const next = () => {
+    index = (index + 1) % slides.length;
+    update();
+  };
+
+  const go = (i, manual) => {
+    index = i;
+    update();
+    if (manual) restart();
+  };
+
+  const restart = () => {
+    clearInterval(timer);
+    timer = setInterval(next, 5500);
+  };
+
+  update();
+  restart();
+
+  carousel.addEventListener('mouseenter', () => clearInterval(timer));
+  carousel.addEventListener('mouseleave', restart);
+})();
+
+// Magnetic primary buttons (subtle)
+(() => {
+  const buttons = document.querySelectorAll('.btn--primary');
+  buttons.forEach(btn => {
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+})();
+
+// Header on scroll
+(() => {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const onScroll = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
 // Contact form
 (() => {
   const form = document.querySelector('.form');
@@ -89,8 +209,19 @@
   });
 })();
 
+// Newsletter form (blog page)
+(() => {
+  document.querySelectorAll('form[data-newsletter]').forEach(f => {
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = f.querySelector('button');
+      if (btn) btn.textContent = 'Subscribed ✓';
+      f.reset();
+    });
+  });
+})();
+
 // Footer year
 (() => {
-  const y = document.getElementById('year');
-  if (y) y.textContent = new Date().getFullYear();
+  document.querySelectorAll('#year').forEach(y => y.textContent = new Date().getFullYear());
 })();

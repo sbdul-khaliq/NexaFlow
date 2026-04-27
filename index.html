@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
   <!-- HEADER -->
@@ -41,89 +42,148 @@
   <main>
     <!-- HERO -->
     <section class="hero">
+      <div class="ambient">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+      </div>
       <div class="container">
         <span class="eyebrow"><span class="dot"></span>Trusted by 120+ growing teams</span>
-        <h1>Intelligent automation, <br /><span class="text-gradient">built for real business needs.</span></h1>
+        <h1 class="hero-title">
+          Intelligent automation,
+          <br />
+          <span class="gradient-text">built for real business needs.</span>
+        </h1>
         <p class="hero-lead">NexaFlow AI designs custom AI agents and end-to-end workflows that save your team hours every week — without breaking your existing stack.</p>
         <div class="hero-actions">
           <a href="contact.html" class="btn btn--primary btn--lg">Book a free consultation</a>
           <a href="services.html" class="btn btn--ghost btn--lg">See what we build →</a>
         </div>
 
-        <div class="hero-mock reveal">
-          <div class="hero-mock-inner">
-            <div class="mock-side">
-              <div class="pill active"></div>
-              <div class="pill"></div>
-              <div class="pill"></div>
-              <div class="pill"></div>
-              <div class="pill"></div>
-            </div>
-            <div class="mock-main">
-              <div class="row">
-                <div class="card-mini"></div>
-                <div class="card-mini"></div>
-                <div class="card-mini"></div>
-              </div>
-              <div class="chart"></div>
-            </div>
+        <!-- Animated workflow stage -->
+        <div class="hero-stage" aria-hidden="true">
+          <svg viewBox="0 0 1080 560" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="wireGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.1"/>
+                <stop offset="50%" stop-color="#c4b5fd" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#ec4899" stop-opacity="0.4"/>
+              </linearGradient>
+            </defs>
+            <path class="wire" d="M 110 130 C 250 130, 360 240, 510 280" />
+            <path class="wire" d="M 970 130 C 830 130, 720 240, 570 280" />
+            <path class="wire" d="M 110 430 C 250 430, 360 320, 510 280" />
+            <path class="wire" d="M 970 430 C 830 430, 720 320, 570 280" />
+            <path class="glow" d="M 110 130 C 250 130, 360 240, 510 280" />
+            <path class="glow" d="M 970 130 C 830 130, 720 240, 570 280" />
+            <path class="glow" d="M 110 430 C 250 430, 360 320, 510 280" />
+            <path class="glow" d="M 970 430 C 830 430, 720 320, 570 280" />
+            <circle class="data-dot p1" r="4" />
+            <circle class="data-dot p2" r="4" />
+            <circle class="data-dot p3" r="4" />
+            <circle class="data-dot p4" r="4" />
+          </svg>
+
+          <div class="node n1">
+            <div class="ico">📥</div>
+            <div class="stack"><small>Input</small><span>Lead form / email</span></div>
+          </div>
+          <div class="node n2">
+            <div class="ico">💾</div>
+            <div class="stack"><small>Source</small><span>HubSpot CRM</span></div>
+          </div>
+          <div class="node n3">
+            <div class="ico">📨</div>
+            <div class="stack"><small>Channel</small><span>Slack alert</span></div>
+          </div>
+          <div class="node n4">
+            <div class="ico">📊</div>
+            <div class="stack"><small>Output</small><span>Live dashboard</span></div>
+          </div>
+          <div class="core">
+            NexaFlow<br />Agent
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LOGOS -->
-    <section class="logos">
+    <!-- LOGO MARQUEE -->
+    <section class="section section--sm">
       <div class="container">
-        <p class="logos-title">Powering teams across industries</p>
-        <div class="logos-row">
-          <span>Northwind</span>
-          <span>Lumen Co.</span>
-          <span>Stratosphere</span>
-          <span>Helix Labs</span>
-          <span>Quantica</span>
-          <span>Brightside</span>
+        <p class="logos-title">Trusted by teams across industries</p>
+        <div class="marquee">
+          <div class="marquee-track">
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5z"/></svg>Northwind</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>Lumen Co.</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12 12 2l10 10-10 10z"/></svg>Stratosphere</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2v20M2 12h20"/></svg>Helix Labs</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Quantica</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 22h20L12 2z"/></svg>Brightside</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5z"/></svg>Apex</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>Vertex</span>
+            <!-- duplicate for seamless loop -->
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5z"/></svg>Northwind</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>Lumen Co.</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12 12 2l10 10-10 10z"/></svg>Stratosphere</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2v20M2 12h20"/></svg>Helix Labs</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Quantica</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 22h20L12 2z"/></svg>Brightside</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5z"/></svg>Apex</span>
+            <span><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>Vertex</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- FEATURES -->
-    <section class="section" id="features">
+    <section class="section section--grid" id="features">
       <div class="container">
         <div class="section-title reveal">
           <span class="eyebrow"><span class="dot"></span>What we do</span>
-          <h2>AI that <span class="text-gradient">connects, automates, and scales.</span></h2>
+          <h2>AI that <span class="gradient-text">connects, automates, and scales.</span></h2>
           <p>Every workflow we build is custom-fit to your operations — not a generic template you'll outgrow in three months.</p>
         </div>
 
-        <div class="cards">
-          <div class="card reveal">
-            <div class="card-icon">⚡</div>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
+            </div>
             <h3>AI Workflow Automation</h3>
             <p>Connect your tools and data with intelligent flows that run 24/7 — no manual intervention needed.</p>
           </div>
-          <div class="card reveal">
-            <div class="card-icon">🤖</div>
+          <div class="feature-card reveal">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="3"/><circle cx="9" cy="13" r="1.4"/><circle cx="15" cy="13" r="1.4"/><path d="M12 2v4M9 20v2M15 20v2"/></svg>
+            </div>
             <h3>Custom AI Agents</h3>
             <p>Domain-specific assistants trained on your data to handle support, sales, ops, and research.</p>
           </div>
-          <div class="card reveal">
-            <div class="card-icon">📞</div>
+          <div class="feature-card reveal">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
             <h3>Voice & Chat Bots</h3>
             <p>Natural-language interfaces that resolve high-volume inquiries while keeping the human touch.</p>
           </div>
-          <div class="card reveal">
-            <div class="card-icon">🔌</div>
+          <div class="feature-card reveal">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h3l6-6"/><path d="m21 9-3-3-2 2 3 3"/><path d="m17.5 6.5-2.5 2.5L18 12l2.5-2.5"/><path d="M14 4h.01M20 14h.01"/></svg>
+            </div>
             <h3>Systems Integration</h3>
             <p>HubSpot, Salesforce, Slack, Notion, Stripe — we tie them together so data flows automatically.</p>
           </div>
-          <div class="card reveal">
-            <div class="card-icon">📊</div>
+          <div class="feature-card reveal">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="13" width="3" height="5"/><rect x="12" y="9" width="3" height="9"/><rect x="17" y="6" width="3" height="12"/></svg>
+            </div>
             <h3>AI Analytics & Reporting</h3>
             <p>Real-time dashboards with AI-generated insights on what's working and what to fix next.</p>
           </div>
-          <div class="card reveal">
-            <div class="card-icon">🛡️</div>
+          <div class="feature-card reveal">
+            <div class="feat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
             <h3>AI Strategy & Audits</h3>
             <p>Not sure where to start? We map your highest-leverage automation opportunities in one week.</p>
           </div>
@@ -131,28 +191,66 @@
       </div>
     </section>
 
+    <!-- AGENT SHOWCASE — terminal-like creative -->
+    <section class="section section--lines">
+      <div class="container">
+        <div class="split">
+          <div class="reveal reveal-left">
+            <span class="eyebrow"><span class="dot"></span>Live demo</span>
+            <h2>Watch an agent <span class="gradient-text">do real work.</span></h2>
+            <p>This is what one of our agents looks like when it's running for a SaaS client — qualifying a lead, enriching it, and pinging the sales team in Slack.</p>
+            <p style="color: var(--text)">No human in the loop. No manual copy-paste. Just outcomes, reported back when the work is done.</p>
+            <div class="btn-row" style="margin-top: 24px;">
+              <a href="contact.html" class="btn btn--primary">Get yours built</a>
+              <a href="solutions.html" class="btn btn--ghost">See use cases</a>
+            </div>
+          </div>
+          <div class="reveal reveal-right">
+            <div style="background: #0c0817; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 60px rgba(139, 92, 246, 0.2);">
+              <div style="padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03);">
+                <span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56;"></span>
+                <span style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></span>
+                <span style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></span>
+                <span style="margin-left: 12px; font-size: 0.8rem; color: var(--text-dim); font-family: ui-monospace, monospace;">nexa-agent · live</span>
+              </div>
+              <div style="padding: 24px; font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace; font-size: 0.85rem; line-height: 1.85; color: var(--text-muted); min-height: 320px;">
+                <div><span style="color: var(--accent);">▸</span> <span style="color: var(--text)">New lead received</span> · jane@acme.io</div>
+                <div><span style="color: var(--accent-3);">  ↳</span> Enriching from Clearbit + LinkedIn... <span style="color: #6ee7b7;">done</span></div>
+                <div><span style="color: var(--accent-3);">  ↳</span> Scoring fit (ICP, intent, budget)... <span style="color: #6ee7b7;">87/100</span></div>
+                <div><span style="color: var(--accent-3);">  ↳</span> Drafting personalized intro email... <span style="color: #6ee7b7;">done</span></div>
+                <div><span style="color: var(--accent-3);">  ↳</span> Adding to HubSpot · stage: <span style="color: #fbbf24;">SQL</span></div>
+                <div><span style="color: var(--accent-3);">  ↳</span> Notifying #sales-hot in Slack... <span style="color: #6ee7b7;">posted</span></div>
+                <div style="margin-top: 12px;"><span style="color: var(--accent);">✓</span> <span style="color: var(--text)">Workflow complete</span> · 11.4s · saved ~22 min</div>
+                <div style="margin-top: 16px; display: inline-flex; align-items: center; gap: 6px;"><span style="color: var(--accent);">▸</span> <span style="display: inline-block; width: 8px; height: 16px; background: var(--accent); animation: blink-caret 1s steps(1) infinite;"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PROCESS -->
-    <section class="section" style="background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.04), transparent);">
+    <section class="section section--grid">
       <div class="container">
         <div class="section-title reveal">
           <span class="eyebrow"><span class="dot"></span>How we work</span>
-          <h2>From idea to live automation in <span class="text-gradient">3 simple steps.</span></h2>
+          <h2>From idea to live automation in <span class="gradient-text">3 simple steps.</span></h2>
           <p>We make the complex feel effortless. Our process is built to deliver value in weeks, not quarters.</p>
         </div>
 
-        <div class="steps">
-          <div class="step reveal">
-            <div class="step-num">01</div>
+        <div class="process">
+          <div class="step-card reveal">
+            <div class="orb">01</div>
             <h3>Discover & Diagnose</h3>
             <p>We start with a deep dive into your workflows, systems, and goals — uncovering where automation creates the biggest impact.</p>
           </div>
-          <div class="step reveal">
-            <div class="step-num">02</div>
+          <div class="step-card reveal">
+            <div class="orb">02</div>
             <h3>Design & Build</h3>
             <p>We craft a tailored AI solution using best-in-class tools, custom-built to slot seamlessly into your existing operations.</p>
           </div>
-          <div class="step reveal">
-            <div class="step-num">03</div>
+          <div class="step-card reveal">
+            <div class="orb">03</div>
             <h3>Launch & Optimize</h3>
             <p>Once deployed, we monitor, refine, and scale. Great AI keeps getting smarter — and so do your results.</p>
           </div>
@@ -163,60 +261,78 @@
     <!-- STATS -->
     <section class="section section--sm">
       <div class="container">
-        <div class="stats">
-          <div class="stat reveal">
-            <div class="stat-num">120+</div>
-            <div class="stat-label">AI Systems Shipped</div>
+        <div class="stats-row">
+          <div class="stat-tile reveal">
+            <div class="num"><span data-count="120" data-suffix="+">0+</span></div>
+            <div class="label">AI Systems Shipped</div>
           </div>
-          <div class="stat reveal">
-            <div class="stat-num">38h</div>
-            <div class="stat-label">Saved / Week / Team</div>
+          <div class="stat-tile reveal">
+            <div class="num"><span data-count="38" data-suffix="h">0h</span></div>
+            <div class="label">Saved / Week / Team</div>
           </div>
-          <div class="stat reveal">
-            <div class="stat-num">4.9★</div>
-            <div class="stat-label">Average Client Rating</div>
+          <div class="stat-tile reveal">
+            <div class="num"><span data-count="4.9" data-decimals="1" data-suffix="★">0.0★</span></div>
+            <div class="label">Average Client Rating</div>
           </div>
-          <div class="stat reveal">
-            <div class="stat-num">99.7%</div>
-            <div class="stat-label">Uptime SLA</div>
+          <div class="stat-tile reveal">
+            <div class="num"><span data-count="99.7" data-decimals="1" data-suffix="%">0.0%</span></div>
+            <div class="label">Uptime SLA</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIALS -->
+    <!-- TESTIMONIALS CAROUSEL -->
     <section class="section">
       <div class="container">
         <div class="section-title reveal">
           <span class="eyebrow"><span class="dot"></span>What clients say</span>
           <h2>Don't take our word for it.</h2>
         </div>
-
-        <div class="testimonials">
-          <div class="testimonial reveal">
-            <div class="testimonial-stars">★★★★★</div>
-            <blockquote>"NexaFlow built us a custom invoicing automation that's saved us 12+ hours every single week. Thorough, detail-oriented, and genuinely cared about our outcome."</blockquote>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">IZ</div>
-              <div class="testimonial-meta"><strong>Ismail Z.</strong><span>Owner — Zyagen</span></div>
+        <div class="t-carousel reveal">
+          <div class="t-track">
+            <div class="t-slide">
+              <div class="t-card">
+                <div class="quote-mark">“</div>
+                <blockquote>NexaFlow built us a custom invoicing automation that's saved us 12+ hours every single week. Thorough, detail-oriented, and genuinely cared about our outcome.</blockquote>
+                <div class="author">
+                  <div class="testimonial-avatar">IZ</div>
+                  <div class="testimonial-meta"><strong>Ismail Z.</strong><span>Owner — Zyagen</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="t-slide">
+              <div class="t-card">
+                <div class="quote-mark">“</div>
+                <blockquote>Their AI chatbot has been a game-changer for our agency. It handles repetitive customer questions instantly so my team can focus on strategy. Highly recommend.</blockquote>
+                <div class="author">
+                  <div class="testimonial-avatar">ZL</div>
+                  <div class="testimonial-meta"><strong>Zakary Logie</strong><span>CEO — Launched Digital</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="t-slide">
+              <div class="t-card">
+                <div class="quote-mark">“</div>
+                <blockquote>Within days they had a working prototype, and a polished version a week later — over the holidays no less. The most responsive team I've worked with in 20 years.</blockquote>
+                <div class="author">
+                  <div class="testimonial-avatar">LB</div>
+                  <div class="testimonial-meta"><strong>Linda Bigler</strong><span>Business Coach</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="t-slide">
+              <div class="t-card">
+                <div class="quote-mark">“</div>
+                <blockquote>The AI app they built has saved us countless hours. They iterated until it was perfect and stayed available the whole way through. We're never going back.</blockquote>
+                <div class="author">
+                  <div class="testimonial-avatar">RN</div>
+                  <div class="testimonial-meta"><strong>Rohan N.</strong><span>Operations Lead</span></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="testimonial reveal">
-            <div class="testimonial-stars">★★★★★</div>
-            <blockquote>"Their AI chatbot has been a game-changer for our agency. It handles repetitive customer questions instantly so my team can focus on strategy. Highly recommend."</blockquote>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">ZL</div>
-              <div class="testimonial-meta"><strong>Zakary Logie</strong><span>CEO — Launched Digital</span></div>
-            </div>
-          </div>
-          <div class="testimonial reveal">
-            <div class="testimonial-stars">★★★★★</div>
-            <blockquote>"Within days they had a working prototype, and a polished version a week later — over the holidays no less. The most responsive team I've worked with in 20 years."</blockquote>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">LB</div>
-              <div class="testimonial-meta"><strong>Linda Bigler</strong><span>Business Coach</span></div>
-            </div>
-          </div>
+          <div class="t-dots"></div>
         </div>
       </div>
     </section>
@@ -225,8 +341,12 @@
     <section class="section">
       <div class="container">
         <div class="cta-banner reveal">
+          <div class="ambient" aria-hidden="true">
+            <div class="blob b1" style="width: 360px; height: 360px; top: -100px; left: -80px; background: #ec4899;"></div>
+            <div class="blob b2" style="width: 320px; height: 320px; bottom: -100px; right: -80px; background: #6366f1;"></div>
+          </div>
           <span class="eyebrow"><span class="dot"></span>Free 30-min strategy call</span>
-          <h2>See exactly how AI can <span class="text-gradient">save your team hours.</span></h2>
+          <h2>See exactly how AI can <span class="gradient-text">save your team hours.</span></h2>
           <p>We'll audit your workflows, map the highest-leverage automation opportunities, and leave you with a plan — even if you never work with us.</p>
           <a href="contact.html" class="btn btn--primary btn--lg">Book your free call</a>
         </div>
@@ -251,33 +371,9 @@
             <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.13C19.05 5 12 5 12 5s-7.05 0-8.9.37A3 3 0 0 0 1 7.5C.62 9.36.62 12 .62 12s0 2.64.38 4.5A3 3 0 0 0 3.1 18.63C4.95 19 12 19 12 19s7.05 0 8.9-.37A3 3 0 0 0 23 16.5c.38-1.86.38-4.5.38-4.5s0-2.64-.38-4.5zM9.75 15.5v-7l6 3.5-6 3.5z"/></svg></a>
           </div>
         </div>
-        <div class="footer-col">
-          <h5>Product</h5>
-          <ul>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="solutions.html">Solutions</a></li>
-            <li><a href="pricing.html">Pricing</a></li>
-            <li><a href="contact.html">Book a call</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Company</h5>
-          <ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="#">Careers</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h5>Legal</h5>
-          <ul>
-            <li><a href="#">Privacy</a></li>
-            <li><a href="#">Terms</a></li>
-            <li><a href="#">Cookies</a></li>
-            <li><a href="#">Security</a></li>
-          </ul>
-        </div>
+        <div class="footer-col"><h5>Product</h5><ul><li><a href="services.html">Services</a></li><li><a href="solutions.html">Solutions</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Book a call</a></li></ul></div>
+        <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li></ul></div>
+        <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li><li><a href="#">Security</a></li></ul></div>
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2025</span> NexaFlow AI. All rights reserved.</span>

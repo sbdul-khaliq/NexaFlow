@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
   <header class="site-header">
@@ -35,7 +36,7 @@
   </header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero"><div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
       <div class="container">
         <span class="eyebrow"><span class="dot"></span>About</span>
         <h1>We make AI <span class="text-gradient">accessible, intuitive, and impactful.</span></h1>
@@ -54,11 +55,11 @@
             <p>Today we're 9 senior engineers, designers, and AI specialists shipping production AI for teams across SaaS, e-commerce, agencies, real estate, and beyond.</p>
           </div>
           <div class="reveal">
-            <div class="cards" style="grid-template-columns: 1fr 1fr;">
-              <div class="card"><div class="card-icon">🎯</div><h3>Outcomes first</h3><p>We measure success in hours saved, not features shipped.</p></div>
-              <div class="card"><div class="card-icon">🤝</div><h3>Senior team only</h3><p>No juniors learning on your dime. The person you talk to is the person who builds it.</p></div>
-              <div class="card"><div class="card-icon">🔍</div><h3>Radically transparent</h3><p>Live project tracking, real-time channels, and weekly demos. No surprises.</p></div>
-              <div class="card"><div class="card-icon">🛡️</div><h3>Built to last</h3><p>Documented, testable, and handover-ready — even if you part ways with us tomorrow.</p></div>
+            <div class="features-grid" style="grid-template-columns: 1fr 1fr;">
+              <div class="feature-card"><div class="card-icon">🎯</div><h3>Outcomes first</h3><p>We measure success in hours saved, not features shipped.</p></div>
+              <div class="feature-card"><div class="card-icon">🤝</div><h3>Senior team only</h3><p>No juniors learning on your dime. The person you talk to is the person who builds it.</p></div>
+              <div class="feature-card"><div class="card-icon">🔍</div><h3>Radically transparent</h3><p>Live project tracking, real-time channels, and weekly demos. No surprises.</p></div>
+              <div class="feature-card"><div class="card-icon">🛡️</div><h3>Built to last</h3><p>Documented, testable, and handover-ready — even if you part ways with us tomorrow.</p></div>
             </div>
           </div>
         </div>
